@@ -6,7 +6,7 @@ WORKDIR /app
 
 COPY requirements.lock ./
 
-# Wheels only, verified against the hashes in the lock. See CONTRIBUTING.md
+# Wheels only, verified against the hashes in the lock. See the README
 # for how to regenerate the lock when requirements.txt changes.
 RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.lock
 

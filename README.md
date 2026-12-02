@@ -3,12 +3,9 @@
 </h1>
 
 <h3 align="center"><i>
-  Talk to LLMs with your friends, and have them remember you.
+  Enjoy a new friend on your Discord server with the personality of your choice, and have them remember you.
 </i></h3>
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/7791cc6b-6755-484f-a9e3-0707765b081f" alt="">
-</p>
 
 llmcord turns Discord into a shared frontend for LLMs. It works with practically
 any model, remote or locally hosted, through any OpenAI-compatible API.

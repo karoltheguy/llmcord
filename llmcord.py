@@ -344,9 +344,13 @@ async def explicit_parent_msg(curr_msg: discord.Message):
     parent_is_thread_start = is_public_thread and curr_msg.reference is None and curr_msg.channel.parent.type == discord.ChannelType.text
 
     if parent_msg_id := curr_msg.channel.id if parent_is_thread_start else getattr(curr_msg.reference, "message_id", None):
-        if parent_is_thread_start:
-            return curr_msg.channel.starter_message or await curr_msg.channel.parent.fetch_message(parent_msg_id)
-        return curr_msg.reference.cached_message or await curr_msg.channel.fetch_message(parent_msg_id)
+        try:
+            if parent_is_thread_start:
+                return curr_msg.channel.starter_message or await curr_msg.channel.parent.fetch_message(parent_msg_id)
+            return curr_msg.reference.cached_message or await curr_msg.channel.fetch_message(parent_msg_id)
+        except discord.NotFound:
+            # The parent was deleted: the chain simply ends here.
+            logging.info(f"Parent message {parent_msg_id} of message {curr_msg.id} no longer exists, ending the chain there")
 
     return None
 

@@ -11,11 +11,12 @@ llmcord turns Discord into a shared frontend for LLMs. It works with practically
 any model, remote or locally hosted, through any OpenAI-compatible API.
 
 This project started as a fork of
-[jakobdylanc/llmcord](https://github.com/jakobdylanc/llmcord) and is now
-developed independently. It keeps upstream's reply-chain design and config
-format, and adds more: the bot follows group conversations, knows who is
-talking, and can keep long-term memory about the people it talks to. The code
-is split into tested modules and ships as a hardened container image.
+[jakobdylanc/llmcord](https://github.com/jakobdylanc/llmcord) and adds more: 
+- the bot follows group conversations
+- knows who is talking
+- can keep long-term memory about the people it talks to
+
+The code is split into tested modules and ships as a hardened container image.
 
 ## How this differs from upstream llmcord
 
